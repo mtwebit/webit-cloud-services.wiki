@@ -11,3 +11,10 @@ Multi-instance services
 The framework allows singleton and multi-instance services.  
 If you would like to allow multiple service instances to run at the same time (like separate database or Web servers), use the "service_setup_instance" method to configure the instance.  
 This kind of services have their config and user data stored in separate subdirectories. (You don't have to worry about this, the framework handles them automatically.)
+
+## Sharing folders between services
+Symbolic links may not work. You have to bind mount directories. E.g.:
+```sh
+cd $servicedatadir
+mount -o bind other_dir local_dir
+```
